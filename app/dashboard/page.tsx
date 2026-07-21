@@ -87,6 +87,24 @@ export default function DashboardPage() {
             </div>
           </div>
 
+          {/* Quick Actions */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+            <Link
+              href="/exams"
+              className="bg-gradient-to-r from-accent/10 to-accent/5 border border-accent/20 rounded-lg p-4 hover:border-accent transition group"
+            >
+              <p className="font-semibold text-foreground group-hover:text-accent transition">📋 Take Mock Exam</p>
+              <p className="text-sm text-foreground/60 mt-1">Practice with official exam formats</p>
+            </Link>
+            <Link
+              href="/exam-history"
+              className="bg-gradient-to-r from-accent/10 to-accent/5 border border-accent/20 rounded-lg p-4 hover:border-accent transition group"
+            >
+              <p className="font-semibold text-foreground group-hover:text-accent transition">📊 View Exam History</p>
+              <p className="text-sm text-foreground/60 mt-1">Track your progress and scores</p>
+            </Link>
+          </div>
+
           {/* Learning Progress */}
           <div className="mb-12">
             <ProgressTracker language="Spanish" progressData={progressData.spanish} />
