@@ -42,7 +42,7 @@ export interface SubscriptionPlanDetail {
 }
 
 // Learning Content Types
-export type LanguageCode = 'en' | 'zh' | 'ja' | 'es' | 'de' | 'ko' | 'th'
+export type LanguageCode = 'en' | 'zh' | 'es' | 'de' | 'ja' | 'ko' | 'th'
 export type ProficiencyLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
 export type Skill = 'listening' | 'speaking' | 'reading' | 'writing'
 
