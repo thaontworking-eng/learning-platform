@@ -13,12 +13,44 @@ interface ExamResultsProps {
   exam: any
   answers: Record<string, any>
   timeTaken: number
+  score?: number
+  correctAnswers?: number
+  totalQuestions?: number
+  skillScores?: Record<string, number>
 }
 
-export default function ExamResults({ exam, answers, timeTaken }: ExamResultsProps) {
+export default function ExamResults({
+  exam,
+  answers,
+  timeTaken,
+  score: passedScore,
+  correctAnswers: passedCorrectAnswers,
+  totalQuestions: passedTotalQuestions,
+  skillScores: passedSkillScores,
+}: ExamResultsProps) {
   const router = useRouter()
 
   const results = useMemo(() => {
+    // If scores are passed in, use them
+    if (
+      passedScore !== undefined &&
+      passedCorrectAnswers !== undefined &&
+      passedTotalQuestions !== undefined &&
+      passedSkillScores
+    ) {
+      return {
+        totalQuestions: passedTotalQuestions,
+        correctAnswers: passedCorrectAnswers,
+        scorePercentage: passedScore,
+        skillScores: Object.entries(passedSkillScores).reduce((acc, [skill, score]) => {
+          acc[skill] = { correct: score, total: 100 }
+          return acc
+        }, {} as Record<string, { correct: number; total: number }>),
+        skillPercentages: passedSkillScores,
+      }
+    }
+
+    // Otherwise, calculate them
     let totalQuestions = 0
     let correctAnswers = 0
     const skillScores: Record<string, { correct: number; total: number }> = {}
@@ -65,7 +97,7 @@ export default function ExamResults({ exam, answers, timeTaken }: ExamResultsPro
       skillScores,
       skillPercentages,
     }
-  }, [exam, answers])
+  }, [exam, answers, passedScore, passedCorrectAnswers, passedTotalQuestions, passedSkillScores])
 
   const getPerformanceLevel = (percentage: number): string => {
     if (percentage >= 90) return 'Excellent'

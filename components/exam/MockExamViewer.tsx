@@ -30,7 +30,16 @@ interface MockExam {
 
 interface MockExamViewerProps {
   exam: MockExam
-  onComplete?: (results: any) => void
+  onComplete?: (results: {
+    examId: string
+    answers: Record<string, any>
+    score: number
+    correctAnswers: number
+    totalQuestions: number
+    timeTaken: number
+    skillScores: Record<string, number>
+    completedAt: Date
+  }) => void
 }
 
 export default function MockExamViewer({
@@ -45,6 +54,10 @@ export default function MockExamViewer({
   const [startTime] = useState(Date.now())
   const [timeRemaining, setTimeRemaining] = useState(exam.totalDuration * 60)
   const [timeTaken, setTimeTaken] = useState(0)
+  const [examScore, setExamScore] = useState(0)
+  const [correctAnswers, setCorrectAnswers] = useState(0)
+  const [totalQuestions, setTotalQuestions] = useState(0)
+  const [skillScores, setSkillScores] = useState<Record<string, number>>({})
 
   const currentSection = exam.sections[currentSectionIndex]
   const currentQuestion = currentSection.questions[currentQuestionIndex]
@@ -79,14 +92,82 @@ export default function MockExamViewer({
     }
   }
 
-  const completeExam = () => {
+  const completeExam = async () => {
     const calcTimeTaken = (Date.now() - startTime) / 1000 / 60
+
+    // Calculate scores
+    let calcCorrectAnswers = 0
+    let calcTotalQuestions = 0
+    const calcSkillScores: Record<string, number> = {}
+
+    exam.sections.forEach((section: any, sectionIdx: number) => {
+      if (!calcSkillScores[section.skill]) {
+        calcSkillScores[section.skill] = 0
+      }
+
+      section.questions.forEach((question: any, qIdx: number) => {
+        calcTotalQuestions++
+        const answerKey = `q_${sectionIdx}_${qIdx}`
+        const userAnswer = answers[answerKey]
+
+        if (question.type === 'multiple_choice' && question.correctAnswer) {
+          if (userAnswer === question.correctAnswer) {
+            calcCorrectAnswers++
+            calcSkillScores[section.skill] += 100 / section.questions.length
+          }
+        } else if (question.type === 'short_answer' || question.type === 'essay') {
+          if (userAnswer && userAnswer.trim().length > 0) {
+            calcSkillScores[section.skill] += (50 / section.questions.length)
+          }
+        } else if (question.type === 'speaking') {
+          if (userAnswer) {
+            calcSkillScores[section.skill] += (50 / section.questions.length)
+          }
+        }
+      })
+    })
+
+    const calcScore = calcTotalQuestions > 0 ? Math.round((calcCorrectAnswers / calcTotalQuestions) * 100) : 0
+
+    // Normalize skill scores
+    Object.keys(calcSkillScores).forEach((skill) => {
+      calcSkillScores[skill] = Math.round(calcSkillScores[skill])
+    })
+
     setTimeTaken(calcTimeTaken)
+    setExamScore(calcScore)
+    setCorrectAnswers(calcCorrectAnswers)
+    setTotalQuestions(calcTotalQuestions)
+    setSkillScores(calcSkillScores)
     setIsCompleted(true)
+
+    // Save result to API
+    try {
+      await fetch('/api/exams/results', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          examId: exam.id,
+          answers,
+          score: calcScore,
+          correctAnswers: calcCorrectAnswers,
+          totalQuestions: calcTotalQuestions,
+          timeTaken: calcTimeTaken,
+          skillScores: calcSkillScores,
+        }),
+      })
+    } catch (error) {
+      console.error('Failed to save exam result:', error)
+    }
+
     onComplete?.({
       examId: exam.id,
       answers,
+      score: calcScore,
+      correctAnswers: calcCorrectAnswers,
+      totalQuestions: calcTotalQuestions,
       timeTaken: calcTimeTaken,
+      skillScores: calcSkillScores,
       completedAt: new Date(),
     })
   }
@@ -174,7 +255,17 @@ export default function MockExamViewer({
   }
 
   if (isCompleted) {
-    return <ExamResults exam={exam} answers={answers} timeTaken={timeTaken} />
+    return (
+      <ExamResults
+        exam={exam}
+        answers={answers}
+        timeTaken={timeTaken}
+        score={examScore}
+        correctAnswers={correctAnswers}
+        totalQuestions={totalQuestions}
+        skillScores={skillScores}
+      />
+    )
   }
 
   return (
