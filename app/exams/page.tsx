@@ -1,57 +1,7 @@
 import Link from 'next/link'
+import { getAllExams } from '@/lib/exams'
 
-const mockExams = [
-  {
-    id: 'dele-a1',
-    name: 'DELE A1 Mock Exam',
-    organization: 'Instituto Cervantes',
-    language: 'Spanish',
-    level: 'A1',
-    duration: 120,
-    description: 'Official DELE A1 exam format with reading, listening, writing, and speaking',
-    difficulty: '⭐',
-  },
-  {
-    id: 'toefl-a2',
-    name: 'TOEFL Practice Exam A2',
-    organization: 'ETS',
-    language: 'English',
-    level: 'A2',
-    duration: 90,
-    description: 'TOEFL-style practice exam for elementary level students',
-    difficulty: '⭐⭐',
-  },
-  {
-    id: 'dele-a2',
-    name: 'DELE A2 Mock Exam',
-    organization: 'Instituto Cervantes',
-    language: 'Spanish',
-    level: 'A2',
-    duration: 120,
-    description: 'Official DELE A2 exam format for elementary level learners',
-    difficulty: '⭐⭐',
-  },
-  {
-    id: 'dele-b1',
-    name: 'DELE B1 Mock Exam',
-    organization: 'Instituto Cervantes',
-    language: 'Spanish',
-    level: 'B1',
-    duration: 120,
-    description: 'Official DELE B1 exam format for intermediate level learners',
-    difficulty: '⭐⭐⭐',
-  },
-  {
-    id: 'ielts-b1',
-    name: 'IELTS Practice Exam B1',
-    organization: 'British Council',
-    language: 'English',
-    level: 'B1',
-    duration: 120,
-    description: 'IELTS-style practice exam for upper-intermediate level students',
-    difficulty: '⭐⭐⭐',
-  },
-]
+const mockExams = getAllExams()
 
 export const metadata = {
   title: 'Mock Exams - Language Learning Platform',
