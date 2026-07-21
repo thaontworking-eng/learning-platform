@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import ExamResults from './ExamResults'
 
 interface ExamQuestion {
   id: string
@@ -10,6 +11,7 @@ interface ExamQuestion {
   options?: string[]
   instructions?: string
   duration?: number
+  correctAnswer?: string
 }
 
 interface MockExam {
@@ -42,6 +44,7 @@ export default function MockExamViewer({
   const [isCompleted, setIsCompleted] = useState(false)
   const [startTime] = useState(Date.now())
   const [timeRemaining, setTimeRemaining] = useState(exam.totalDuration * 60)
+  const [timeTaken, setTimeTaken] = useState(0)
 
   const currentSection = exam.sections[currentSectionIndex]
   const currentQuestion = currentSection.questions[currentQuestionIndex]
@@ -77,12 +80,13 @@ export default function MockExamViewer({
   }
 
   const completeExam = () => {
+    const calcTimeTaken = (Date.now() - startTime) / 1000 / 60
+    setTimeTaken(calcTimeTaken)
     setIsCompleted(true)
-    const timeTaken = (Date.now() - startTime) / 1000 / 60
     onComplete?.({
       examId: exam.id,
       answers,
-      timeTaken,
+      timeTaken: calcTimeTaken,
       completedAt: new Date(),
     })
   }
@@ -170,24 +174,7 @@ export default function MockExamViewer({
   }
 
   if (isCompleted) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <div className="bg-card rounded-lg border border-card-border p-8 max-w-md w-full text-center">
-          <div className="text-5xl mb-4">✓</div>
-          <h2 className="text-2xl font-bold text-foreground mb-2">Exam Completed!</h2>
-          <p className="text-foreground/70 mb-6">
-            Your answers have been submitted for review. You'll receive a detailed assessment
-            within 24 hours.
-          </p>
-          <button
-            onClick={() => router.push('/dashboard')}
-            className="w-full py-2 px-4 bg-accent text-white rounded-lg hover:bg-accent/90 transition font-semibold"
-          >
-            Back to Dashboard
-          </button>
-        </div>
-      </div>
-    )
+    return <ExamResults exam={exam} answers={answers} timeTaken={timeTaken} />
   }
 
   return (
