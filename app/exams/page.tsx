@@ -127,9 +127,9 @@ export default function ExamsPage() {
               { name: 'DELE B2', lang: 'Spanish', level: 'B2' },
               { name: 'DELE C1', lang: 'Spanish', level: 'C1' },
               { name: 'TOEFL iBT', lang: 'English', level: 'B2' },
-              { name: 'HSK Level 1', lang: 'Chinese', level: 'A1' },
-              { name: 'JLPT N5', lang: 'Japanese', level: 'A1' },
               { name: 'Goethe A1', lang: 'German', level: 'A1' },
+              { name: 'TOPIK Level 1', lang: 'Korean', level: 'A1' },
+              { name: 'Thai CEFR A1', lang: 'Thai', level: 'A1' },
             ].map((exam, idx) => (
               <div
                 key={idx}

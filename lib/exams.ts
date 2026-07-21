@@ -62,6 +62,26 @@ export const examMetadata: Record<
     description: 'IELTS-style practice exam for upper-intermediate level students',
     difficulty: '⭐⭐⭐',
   },
+  'hsk-1': {
+    id: 'hsk-1',
+    name: 'HSK Level 1 Mock Exam',
+    organization: 'Chinese Language Council',
+    language: 'Chinese',
+    level: 'A1',
+    duration: 120,
+    description: 'HSK Level 1 exam format for beginner Chinese learners',
+    difficulty: '⭐',
+  },
+  'jlpt-n5': {
+    id: 'jlpt-n5',
+    name: 'JLPT N5 Mock Exam',
+    organization: 'Japan Foundation',
+    language: 'Japanese',
+    level: 'A1',
+    duration: 100,
+    description: 'JLPT N5 (Beginner) exam format for elementary Japanese',
+    difficulty: '⭐',
+  },
 }
 
 export function getExamMetadata(examId: string) {

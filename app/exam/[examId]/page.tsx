@@ -422,6 +422,154 @@ const mockExamsDatabase: Record<string, any> = {
       },
     ],
   },
+  'hsk-1': {
+    id: 'hsk-1',
+    name: 'HSK Level 1 Mock Exam',
+    language: 'Chinese',
+    level: 'A1',
+    description: 'HSK Level 1 (Beginner) exam format for elementary Chinese',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading (阅读)',
+        skill: 'Reading',
+        duration: 30,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Read the text and choose the correct answer:\n\n"我叫李明。我是医生。"',
+            options: [
+              'I am a teacher',
+              'I am a doctor',
+              'My name is Ming',
+              'I am an engineer',
+            ],
+            correctAnswer: 'I am a doctor',
+          },
+        ],
+      },
+      {
+        name: 'Listening (听力)',
+        skill: 'Listening',
+        duration: 25,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'Listen and choose the correct answer',
+            options: [
+              'Good morning',
+              'Goodbye',
+              'Thank you',
+              'How are you',
+            ],
+            correctAnswer: 'Good morning',
+          },
+        ],
+      },
+      {
+        name: 'Writing (写作)',
+        skill: 'Writing',
+        duration: 30,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: 'Write about your name and job (30-50 words)',
+          },
+        ],
+      },
+      {
+        name: 'Speaking (口语)',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Introduce yourself in Chinese',
+            instructions: 'Tell your name and what you do.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  'jlpt-n5': {
+    id: 'jlpt-n5',
+    name: 'JLPT N5 Mock Exam',
+    language: 'Japanese',
+    level: 'A1',
+    description: 'JLPT N5 (Beginner) exam format for elementary Japanese',
+    totalDuration: 100,
+    sections: [
+      {
+        name: 'Reading (読解)',
+        skill: 'Reading',
+        duration: 30,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Read and choose the correct meaning:\n\n"私の名前は田中です。"',
+            options: [
+              'My name is Tanaka',
+              'This is Tanaka',
+              'I like Tanaka',
+              'Tanaka is here',
+            ],
+            correctAnswer: 'My name is Tanaka',
+          },
+        ],
+      },
+      {
+        name: 'Listening (聴解)',
+        skill: 'Listening',
+        duration: 25,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'Listen and answer',
+            options: [
+              'Hello',
+              'Thank you',
+              'Excuse me',
+              'Good night',
+            ],
+            correctAnswer: 'Hello',
+          },
+        ],
+      },
+      {
+        name: 'Writing (作文)',
+        skill: 'Writing',
+        duration: 20,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: 'Write about your daily routine (30-50 words)',
+          },
+        ],
+      },
+      {
+        name: 'Speaking (会話)',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Have a simple conversation about yourself',
+            instructions: 'Introduce yourself and answer basic questions.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
 }
 
 export async function generateMetadata({
