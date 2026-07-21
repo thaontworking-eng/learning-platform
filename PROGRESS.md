@@ -102,32 +102,41 @@
 
 ---
 
-## 🔄 In Progress / Next Phase (Weeks 3-4)
+## ✅ Week 3: Authentication API Complete!
 
-### Authentication API (Week 3)
-- [ ] `/api/auth/signup` - User registration with email verification
-- [ ] `/api/auth/login` - Login with JWT token generation
-- [ ] `/api/auth/me` - Get current user info
-- [ ] `/api/auth/refresh` - Refresh token endpoint
-- [ ] `/api/auth/logout` - Logout and token invalidation
-- [ ] Password hashing with bcryptjs
-- [ ] Email verification flow (optional for MVP)
+### Authentication API (Week 3) ✅ DONE
+- [x] `/api/auth/signup` - User registration with email verification
+- [x] `/api/auth/login` - Login with JWT token generation
+- [x] `/api/auth/me` - Get current user info
+- [x] `/api/auth/refresh` - Refresh token endpoint
+- [x] `/api/auth/logout` - Logout and token invalidation
+- [x] Password hashing with bcryptjs
+- [x] JWT token management (access + refresh)
 
-### Auth Components (Week 3)
-- [ ] LoginForm component
-- [ ] SignupForm component
-- [ ] Protected route wrapper (withAuth HOC)
-- [ ] Form validation with Zod
-- [ ] Error handling and messages
+### Auth Components (Week 3) ✅ DONE
+- [x] LoginForm component (with validation & error handling)
+- [x] SignupForm component (password confirmation, validation)
+- [x] Protected dashboard page (checks auth before rendering)
+- [x] Form validation with Zod
+- [x] Error handling and user feedback
+- [x] Auto-token refresh on 401
+- [x] Zustand auth store with login/signup/logout
 
-### Stripe Integration (Week 4)
+### Auth Libraries (Week 3) ✅ DONE
+- [x] JWT utilities (sign/verify tokens)
+- [x] Zod validation schemas
+- [x] Database helpers (mock, ready for PostgreSQL)
+- [x] API response helpers
+- [x] Auth middleware
+
+### 🔄 Stripe Integration (Week 4 - NEXT)
 - [ ] Stripe product creation (5 plans)
 - [ ] Stripe price IDs linking
 - [ ] `/api/subscriptions/checkout` endpoint
 - [ ] Stripe webhook handler (`/api/webhooks/stripe`)
 - [ ] Subscription status updates
 
-### Pricing Page (Week 4)
+### Pricing Page (Week 4 - NEXT)
 - [ ] Display all 5 subscription plans
 - [ ] Feature comparison table
 - [ ] Stripe checkout button integration
