@@ -25,6 +25,12 @@ export default function Home() {
             >
               Get Started
             </Link>
+            <Link
+              href="/pricing"
+              className="px-8 py-3 bg-transparent hover:bg-orange-400/20 text-gray-900 dark:text-white font-semibold rounded-lg border-2 border-white dark:border-gray-700 transition"
+            >
+              View Pricing
+            </Link>
           </div>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
