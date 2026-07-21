@@ -147,15 +147,44 @@
 
 ---
 
-## 📋 Not Started (Weeks 5+)
+## ✅ Week 5: Learning Content System (DONE)
 
-### Phase 2: Learning Content (Weeks 5-8)
-- [ ] Add English content (A1, B1, C1 levels)
-- [ ] Add Chinese content (A1, B1, C1 levels)
+### Phase 2: Learning Content (Weeks 5-8) - FOUNDATION COMPLETE
+- [x] LessonViewer component with multi-section support
+  - Text sections (with HTML rendering)
+  - Vocabulary sections (card-based)
+  - Audio sections (with transcript)
+  - Exercise sections (interactive)
+  - Progress tracking per lesson
+- [x] CourseBrowser component
+  - Filter by proficiency level and skill
+  - Display unit cards with completion %
+  - Search and discovery interface
+- [x] Course pages with sample data
+  - Spanish: 7 units (A1, A2, B1 levels)
+  - English: 3 units (A1, B1 levels)
+  - Chinese: 2 units (A1 level)
+- [x] Lesson pages with interactive content
+  - Multiple section types
+  - Audio playback support
+  - Exercise framework
+- [x] ProgressTracker component
+  - Level-by-level breakdown
+  - Skill-based progress circles
+  - Achievement system
+  - Overall statistics
+- [x] Dashboard updates
+  - Links to all language courses
+  - Progress display for Spanish
+  - Improved UI/UX
+
+### Ready for Phase 3 (Weeks 9-16)
+- [ ] Add more English content (A1, B1, C1)
+- [ ] Add more Chinese content (A1, B1, C1)
 - [ ] Expand Spanish content (A2, B2, C1, C2)
-- [ ] Unit/lesson viewer component
-- [ ] Exercise/drill system
-- [ ] Progress tracking UI
+- [ ] Connect to database for persistent progress
+- [ ] Exercise/drill evaluation system
+- [ ] Mock exam system
 
 ### Phase 3: AI Assessment (Weeks 9-16)
 - [ ] Speaking assessment pipeline (Whisper + GPT-4)
