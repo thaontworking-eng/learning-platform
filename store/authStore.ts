@@ -63,7 +63,7 @@ export const useAuthStore = create<AuthState>((set) => ({
         fullName,
       })
 
-      const { accessToken, refreshToken, user } = response.data
+      const { accessToken, refreshToken, user } = response.data.data
 
       localStorage.setItem('accessToken', accessToken)
       localStorage.setItem('refreshToken', refreshToken)
