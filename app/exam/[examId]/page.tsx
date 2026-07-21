@@ -570,6 +570,535 @@ const mockExamsDatabase: Record<string, any> = {
       },
     ],
   },
+  // English A1
+  'english-a1': {
+    id: 'english-a1',
+    name: 'English A1 Beginner Exam',
+    language: 'English',
+    level: 'A1',
+    description: 'Beginner level English proficiency exam',
+    totalDuration: 90,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 25,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Read and choose: "My name is John. I am a student."',
+            options: [
+              'John is a teacher',
+              'John is a student',
+              'I am John\'s teacher',
+              'John has a job',
+            ],
+            correctAnswer: 'John is a student',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 20,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What do you hear?',
+            options: [
+              'Hello, how are you?',
+              'Goodbye, see you later',
+              'Thank you very much',
+              'I don\'t understand',
+            ],
+            correctAnswer: 'Hello, how are you?',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 25,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: 'Write about yourself (name, age, job)',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Introduce yourself',
+            instructions: 'Say your name, age, and what you do.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  // English B1
+  'english-b1': {
+    id: 'english-b1',
+    name: 'English B1 Intermediate Exam',
+    language: 'English',
+    level: 'B1',
+    description: 'Intermediate level English proficiency exam',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 30,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'What is the main idea of this text about sustainable energy?',
+            options: [
+              'Energy is too expensive',
+              'Solar and wind power are important for the future',
+              'Traditional energy is always better',
+              'People don\'t care about environment',
+            ],
+            correctAnswer: 'Solar and wind power are important for the future',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 25,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What is the conversation about?',
+            options: [
+              'Making a hotel reservation',
+              'Ordering food at a restaurant',
+              'Buying train tickets',
+              'Finding directions to a museum',
+            ],
+            correctAnswer: 'Making a hotel reservation',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 35,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: 'Write about a memorable travel experience (200-250 words)',
+            instructions: 'Include where you went, what you did, and why it was memorable.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Discuss your favorite hobby',
+            instructions: 'Explain what the hobby is and why you enjoy it.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  // English B2
+  'english-b2': {
+    id: 'english-b2',
+    name: 'English B2 Upper-Intermediate Exam',
+    language: 'English',
+    level: 'B2',
+    description: 'Upper-intermediate level English proficiency exam',
+    totalDuration: 150,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 40,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Based on the article, what is the author\'s position on artificial intelligence?',
+            options: [
+              'AI is a threat to humanity',
+              'AI has both benefits and challenges that need careful management',
+              'AI is overrated and won\'t change society',
+              'Only governments should control AI',
+            ],
+            correctAnswer: 'AI has both benefits and challenges that need careful management',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 30,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What is the speaker\'s main concern?',
+            options: [
+              'Economic recession',
+              'Climate change impacts on business',
+              'Political instability',
+              'Trade disagreements',
+            ],
+            correctAnswer: 'Climate change impacts on business',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 45,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: 'Write an argumentative essay on remote work (300-350 words)',
+            instructions: 'Present arguments for and against remote work with your opinion.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Discuss the impact of technology on society',
+            instructions: 'Give examples and explain both positive and negative effects.',
+            duration: 3,
+          },
+        ],
+      },
+    ],
+  },
+  // Spanish A2
+  'spanish-a2-alt': {
+    id: 'spanish-a2-alt',
+    name: 'Spanish A2 Elementary Exam Alt',
+    language: 'Spanish',
+    level: 'A2',
+    description: 'Alternative A2 level Spanish exam format',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 25,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Lee: "Los domingos voy al parque con mis amigos. Jugamos fútbol y comemos helado."',
+            options: [
+              'Go to the park on weekdays',
+              'Go to the park on Sundays',
+              'Work in the park',
+              'Play tennis on weekends',
+            ],
+            correctAnswer: 'Go to the park on Sundays',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 20,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What is the person doing?',
+            options: [
+              'Shopping at a market',
+              'Cooking dinner',
+              'Visiting a museum',
+              'Going to the beach',
+            ],
+            correctAnswer: 'Shopping at a market',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 25,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: 'Describe your weekend plans (60-80 words)',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Talk about your family',
+            instructions: 'Describe family members and relationships.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  // Spanish B2
+  'spanish-b2': {
+    id: 'spanish-b2',
+    name: 'DELE B2 Upper-Intermediate Exam',
+    language: 'Spanish',
+    level: 'B2',
+    description: 'Official DELE B2 exam format for upper-intermediate level',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 25,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: '¿Cuál es la idea principal del artículo sobre economía sostenible?',
+            options: [
+              'La economía tradicional es mejor',
+              'Necesitamos cambiar hacia una economía más sostenible',
+              'El medio ambiente no es importante',
+              'Las empresas no pueden ser sostenibles',
+            ],
+            correctAnswer: 'Necesitamos cambiar hacia una economía más sostenible',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 20,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: '¿De qué trata la conversación?',
+            options: [
+              'Un debate político',
+              'Una entrevista de trabajo',
+              'Un proyecto de investigación',
+              'Una reunión empresarial',
+            ],
+            correctAnswer: 'Una reunión empresarial',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 25,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: 'Escribe un ensayo sobre los desafíos de la educación moderna (250-300 palabras)',
+            instructions: 'Analiza problemas y propón soluciones.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Discute el impacto de las redes sociales en la sociedad',
+            instructions: 'Presenta argumentos a favor y en contra con ejemplos.',
+            duration: 3,
+          },
+        ],
+      },
+    ],
+  },
+  // Chinese HSK 2
+  'hsk-2': {
+    id: 'hsk-2',
+    name: 'HSK Level 2 Mock Exam',
+    language: 'Chinese',
+    level: 'A2',
+    description: 'HSK Level 2 (Elementary) exam for intermediate beginner Chinese',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 30,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: '阅读：今天天气很好。我和朋友去公园玩。',
+            options: [
+              '今天下雨',
+              '今天天气好',
+              '我在家里',
+              '朋友不来',
+            ],
+            correctAnswer: '今天天气好',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 25,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: '听力题目：你听到什么？',
+            options: [
+              '早上好',
+              '晚安',
+              '谢谢',
+              '对不起',
+            ],
+            correctAnswer: '早上好',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 30,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: '写关于你的朋友（50-80字）',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: '描述你的周末',
+            instructions: 'Tell about your weekend activities.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  // Chinese HSK 3
+  'hsk-3': {
+    id: 'hsk-3',
+    name: 'HSK Level 3 Mock Exam',
+    language: 'Chinese',
+    level: 'B1',
+    description: 'HSK Level 3 (Intermediate) exam for intermediate Chinese',
+    totalDuration: 140,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 35,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: '根据文章，作者对这个话题的态度是什么？',
+            options: [
+              '非常负面',
+              '既有积极又有消极的看法',
+              '完全正面',
+              '没有表达意见',
+            ],
+            correctAnswer: '既有积极又有消极的看法',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 30,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: '这个对话的主要话题是什么？',
+            options: [
+              '工作',
+              '旅游',
+              '学习',
+              '食物',
+            ],
+            correctAnswer: '旅游',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 35,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: '写一篇关于你最喜欢的地方的文章（200-250字）',
+            instructions: 'Describe the place and explain why you like it.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: '讨论中国文化对你的影响',
+            instructions: 'Explain which aspects of Chinese culture interest you most.',
+            duration: 3,
+          },
+        ],
+      },
+    ],
+  },
 }
 
 export async function generateMetadata({

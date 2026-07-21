@@ -124,12 +124,15 @@ export default function ExamsPage() {
           <h2 className="text-2xl font-bold text-foreground mb-6">Coming Soon</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: 'DELE B2', lang: 'Spanish', level: 'B2' },
               { name: 'DELE C1', lang: 'Spanish', level: 'C1' },
-              { name: 'TOEFL iBT', lang: 'English', level: 'B2' },
+              { name: 'DELE C2', lang: 'Spanish', level: 'C2' },
+              { name: 'English C1', lang: 'English', level: 'C1' },
+              { name: 'English C2', lang: 'English', level: 'C2' },
+              { name: 'HSK Level 4', lang: 'Chinese', level: 'B2' },
+              { name: 'HSK Level 5', lang: 'Chinese', level: 'C1' },
+              { name: 'HSK Level 6', lang: 'Chinese', level: 'C2' },
               { name: 'Goethe A1', lang: 'German', level: 'A1' },
               { name: 'TOPIK Level 1', lang: 'Korean', level: 'A1' },
-              { name: 'Thai CEFR A1', lang: 'Thai', level: 'A1' },
             ].map((exam, idx) => (
               <div
                 key={idx}
