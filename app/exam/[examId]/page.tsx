@@ -198,6 +198,230 @@ const mockExamsDatabase: Record<string, any> = {
       },
     ],
   },
+  'dele-a2': {
+    id: 'dele-a2',
+    name: 'DELE A2 Mock Exam',
+    language: 'Spanish',
+    level: 'A2',
+    description: 'Official DELE A2 exam format for elementary level Spanish',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading (Lectura)',
+        skill: 'Reading',
+        duration: 25,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'Lee el texto y elige la respuesta correcta:\n\n"Mi familia es pequeña. Tengo una hermana y un hermano. Mis padres trabajan en una escuela."',
+            options: [
+              'My family is very large',
+              'My family is small, I have a sister and brother, and my parents work at a school',
+              'I have no siblings',
+              'My parents are teachers',
+            ],
+            correctAnswer: 'My family is small, I have a sister and brother, and my parents work at a school',
+          },
+        ],
+      },
+      {
+        name: 'Listening (Escucha)',
+        skill: 'Listening',
+        duration: 20,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'Escucha y elige la respuesta correcta',
+            options: [
+              'The conversation is about sports',
+              'The conversation is about food and restaurants',
+              'The conversation is about travel',
+              'The conversation is about school',
+            ],
+            correctAnswer: 'The conversation is about food and restaurants',
+          },
+        ],
+      },
+      {
+        name: 'Writing (Escritura)',
+        skill: 'Writing',
+        duration: 25,
+        questions: [
+          {
+            id: 'w1',
+            type: 'short_answer' as const,
+            question: 'Escribe un email a un amigo describiendo tu día (50-100 palabras)',
+          },
+        ],
+      },
+      {
+        name: 'Speaking (Expresión oral)',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Habla sobre tu rutina diaria',
+            instructions: 'Describe what you do every day. You have 2 minutes to record.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
+  'dele-b1': {
+    id: 'dele-b1',
+    name: 'DELE B1 Mock Exam',
+    language: 'Spanish',
+    level: 'B1',
+    description: 'Official DELE B1 exam format for intermediate level Spanish',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading (Lectura)',
+        skill: 'Reading',
+        duration: 25,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'According to the text, what was the main reason for the success of the new business?\n\n"La empresa fue un éxito porque el equipo trabajó duro y se enfocó en la satisfacción del cliente."',
+            options: [
+              'The company had a lot of money',
+              'The hard work of the team and focus on customer satisfaction',
+              'They had competitors',
+              'The location was perfect',
+            ],
+            correctAnswer: 'The hard work of the team and focus on customer satisfaction',
+          },
+        ],
+      },
+      {
+        name: 'Listening (Escucha)',
+        skill: 'Listening',
+        duration: 20,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What is the speaker\'s opinion about the topic?',
+            options: [
+              'Negative',
+              'Positive',
+              'Neutral',
+              'Not mentioned',
+            ],
+            correctAnswer: 'Positive',
+          },
+        ],
+      },
+      {
+        name: 'Writing (Escritura)',
+        skill: 'Writing',
+        duration: 25,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: 'Write an essay about an important person in your life (150-200 words)',
+            instructions: 'Describe who they are, what makes them important, and why.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking (Expresión oral)',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Talk about your career aspirations and plans for the future',
+            instructions: 'Explain your goals and how you plan to achieve them. You have 2-3 minutes to record.',
+            duration: 3,
+          },
+        ],
+      },
+    ],
+  },
+  'ielts-b1': {
+    id: 'ielts-b1',
+    name: 'IELTS Practice Exam B1',
+    language: 'English',
+    level: 'B1',
+    description: 'IELTS-style practice exam for upper-intermediate level English',
+    totalDuration: 120,
+    sections: [
+      {
+        name: 'Reading',
+        skill: 'Reading',
+        duration: 30,
+        questions: [
+          {
+            id: 'r1',
+            type: 'multiple_choice' as const,
+            question: 'What can be inferred from the passage about climate change impacts?',
+            options: [
+              'They are minimal and not concerning',
+              'They are significant and require global action',
+              'They only affect certain regions',
+              'They are exaggerated by the media',
+            ],
+            correctAnswer: 'They are significant and require global action',
+          },
+        ],
+      },
+      {
+        name: 'Listening',
+        skill: 'Listening',
+        duration: 25,
+        questions: [
+          {
+            id: 'l1',
+            type: 'multiple_choice' as const,
+            question: 'What is the speaker\'s main purpose?',
+            options: [
+              'To entertain',
+              'To inform',
+              'To persuade',
+              'To confuse',
+            ],
+            correctAnswer: 'To inform',
+          },
+        ],
+      },
+      {
+        name: 'Writing',
+        skill: 'Writing',
+        duration: 35,
+        questions: [
+          {
+            id: 'w1',
+            type: 'essay' as const,
+            question: 'Discuss the advantages and disadvantages of remote work (250-300 words)',
+            instructions: 'Present both sides and give your opinion.',
+          },
+        ],
+      },
+      {
+        name: 'Speaking',
+        skill: 'Speaking',
+        duration: 15,
+        questions: [
+          {
+            id: 's1',
+            type: 'speaking' as const,
+            question: 'Describe a memorable journey you have taken',
+            instructions: 'Talk about where you went, who you went with, what made it memorable.',
+            duration: 2,
+          },
+        ],
+      },
+    ],
+  },
 }
 
 export async function generateMetadata({
@@ -217,6 +441,9 @@ export async function generateStaticParams() {
     examId: id,
   }))
 }
+
+// Pre-generate static pages for all exams
+export const revalidate = 3600 // Revalidate every hour
 
 export default function ExamPage({
   params,

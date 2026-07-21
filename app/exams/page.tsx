@@ -21,6 +21,36 @@ const mockExams = [
     description: 'TOEFL-style practice exam for elementary level students',
     difficulty: '⭐⭐',
   },
+  {
+    id: 'dele-a2',
+    name: 'DELE A2 Mock Exam',
+    organization: 'Instituto Cervantes',
+    language: 'Spanish',
+    level: 'A2',
+    duration: 120,
+    description: 'Official DELE A2 exam format for elementary level learners',
+    difficulty: '⭐⭐',
+  },
+  {
+    id: 'dele-b1',
+    name: 'DELE B1 Mock Exam',
+    organization: 'Instituto Cervantes',
+    language: 'Spanish',
+    level: 'B1',
+    duration: 120,
+    description: 'Official DELE B1 exam format for intermediate level learners',
+    difficulty: '⭐⭐⭐',
+  },
+  {
+    id: 'ielts-b1',
+    name: 'IELTS Practice Exam B1',
+    organization: 'British Council',
+    language: 'English',
+    level: 'B1',
+    duration: 120,
+    description: 'IELTS-style practice exam for upper-intermediate level students',
+    difficulty: '⭐⭐⭐',
+  },
 ]
 
 export const metadata = {
@@ -144,12 +174,12 @@ export default function ExamsPage() {
           <h2 className="text-2xl font-bold text-foreground mb-6">Coming Soon</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: 'DELE A2', lang: 'Spanish', level: 'A2' },
-              { name: 'DELE B1', lang: 'Spanish', level: 'B1' },
-              { name: 'IELTS Practice', lang: 'English', level: 'B1' },
-              { name: 'HSK Level 1', lang: 'Chinese', level: 'A1' },
+              { name: 'DELE B2', lang: 'Spanish', level: 'B2' },
+              { name: 'DELE C1', lang: 'Spanish', level: 'C1' },
               { name: 'TOEFL iBT', lang: 'English', level: 'B2' },
+              { name: 'HSK Level 1', lang: 'Chinese', level: 'A1' },
               { name: 'JLPT N5', lang: 'Japanese', level: 'A1' },
+              { name: 'Goethe A1', lang: 'German', level: 'A1' },
             ].map((exam, idx) => (
               <div
                 key={idx}
