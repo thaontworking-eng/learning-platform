@@ -3,8 +3,16 @@
 
 import { User } from '@/types'
 
-// Mock database storage (replace with actual database calls)
-const users: Map<string, User & { password_hash: string }> = new Map()
+// Global user storage using WeakMap to persist across hot reloads in dev mode
+declare global {
+  var users: Map<string, User & { password_hash: string }>
+}
+
+if (!globalThis.users) {
+  globalThis.users = new Map()
+}
+
+const users = globalThis.users
 
 export async function getUserById(userId: string): Promise<User | null> {
   // TODO: Replace with actual database query
@@ -41,7 +49,7 @@ export async function createUser(
     id,
     email,
     password_hash: passwordHash,
-    full_name: fullName,
+    fullName: fullName,
     phone: undefined,
     authProvider: 'email',
     createdAt: new Date(),
@@ -65,7 +73,7 @@ export async function updateUser(
   const updated = {
     ...user,
     ...data,
-    updated_at: new Date(),
+    updatedAt: new Date(),
   }
 
   users.set(userId, updated)

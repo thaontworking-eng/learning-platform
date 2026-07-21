@@ -49,8 +49,8 @@ export async function POST(request: NextRequest) {
         user: {
           id: user.id,
           email: user.email,
-          fullName: user.full_name,
-          createdAt: user.created_at,
+          fullName: user.fullName,
+          createdAt: user.createdAt,
         },
       },
       'Login successful'
