@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "SessionStart",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /home/user/learning-platform && { [ -d node_modules ] && npm ci --prefer-offline --no-audit > /dev/null 2>&1 || npm install --prefer-offline --no-audit > /dev/null 2>&1; } && npm run build > /dev/null 2>&1 && echo '✓ Setup complete' || echo '⚠ Setup encountered an issue'",
+            "timeout": 120,
+            "statusMessage": "Setting up development environment..."
+          }
+        ]
+      }
+    ]
+  }
+}

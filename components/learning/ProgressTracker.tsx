@@ -17,7 +17,7 @@ interface LevelProgress {
 
 interface ProgressTrackerProps {
   language: string
-  progressData: Record<string, Record<string, { completed: number; total: number }>>
+  progressData: Record<string, { completed: number; total: number }>
 }
 
 export default function ProgressTracker({
@@ -43,25 +43,21 @@ export default function ProgressTracker({
       }
     })
 
-    // Populate with data
-    Object.entries(progressData).forEach(([level, skillData]) => {
+    // Populate with data - distribute progress evenly across skills
+    Object.entries(progressData).forEach(([level, progress]) => {
       if (levels[level]) {
-        Object.entries(skillData).forEach(([skill, progress]) => {
-          const skillIndex = levels[level].skills.findIndex((s) => s.skill === skill)
-          if (skillIndex >= 0) {
-            levels[level].skills[skillIndex] = {
-              ...levels[level].skills[skillIndex],
-              completed: progress.completed,
-              total: progress.total,
-              percentage: progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0,
-            }
-          }
-        })
+        const completedPerSkill = Math.floor(progress.completed / skills.length)
+        const totalPerSkill = Math.floor(progress.total / skills.length)
+
+        levels[level].skills = skills.map((skill) => ({
+          skill,
+          completed: completedPerSkill,
+          total: totalPerSkill,
+          percentage: totalPerSkill > 0 ? Math.round((completedPerSkill / totalPerSkill) * 100) : 0,
+        }))
 
         // Calculate overall level percentage
-        const totalLessons = levels[level].skills.reduce((sum, s) => sum + s.total, 0)
-        const completedLessons = levels[level].skills.reduce((sum, s) => sum + s.completed, 0)
-        levels[level].overallPercentage = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0
+        levels[level].overallPercentage = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0
       }
     })
 
@@ -73,11 +69,9 @@ export default function ProgressTracker({
     let totalUnits = 0
     let completedUnits = 0
 
-    Object.values(progressData).forEach((skillData) => {
-      Object.values(skillData).forEach((progress) => {
-        totalUnits += progress.total
-        completedUnits += progress.completed
-      })
+    Object.values(progressData).forEach((progress) => {
+      totalUnits += progress.total
+      completedUnits += progress.completed
     })
 
     return {

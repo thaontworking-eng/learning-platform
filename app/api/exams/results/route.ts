@@ -16,7 +16,7 @@ const examResults = new Map<string, ExamResult[]>()
 
 export async function POST(req: NextRequest) {
   try {
-    const auth = verifyAuth(req)
+    const auth = await verifyAuth(req)
     if (!auth.valid) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -34,6 +34,10 @@ export async function POST(req: NextRequest) {
 
     // Store result
     const userId = auth.userId
+    if (!userId) {
+      return NextResponse.json({ error: 'User ID not found in token' }, { status: 401 })
+    }
+
     if (!examResults.has(userId)) {
       examResults.set(userId, [])
     }
@@ -70,12 +74,16 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   try {
-    const auth = verifyAuth(req)
+    const auth = await verifyAuth(req)
     if (!auth.valid) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const userId = auth.userId
+    if (!userId) {
+      return NextResponse.json({ error: 'User ID not found in token' }, { status: 401 })
+    }
+
     const userResults = examResults.get(userId) || []
 
     return NextResponse.json({

@@ -38,7 +38,16 @@ export async function signRefreshToken(payload: Omit<JWTPayload, 'iat' | 'exp'>)
 export async function verifyAccessToken(token: string): Promise<JWTPayload | null> {
   try {
     const verified = await jwtVerify(token, secret)
-    return verified.payload as JWTPayload
+    const payload = verified.payload
+    if (payload.userId && payload.email) {
+      return {
+        userId: payload.userId as string,
+        email: payload.email as string,
+        iat: payload.iat,
+        exp: payload.exp,
+      }
+    }
+    return null
   } catch {
     return null
   }
@@ -47,7 +56,16 @@ export async function verifyAccessToken(token: string): Promise<JWTPayload | nul
 export async function verifyRefreshToken(token: string): Promise<JWTPayload | null> {
   try {
     const verified = await jwtVerify(token, refreshSecret)
-    return verified.payload as JWTPayload
+    const payload = verified.payload
+    if (payload.userId && payload.email) {
+      return {
+        userId: payload.userId as string,
+        email: payload.email as string,
+        iat: payload.iat,
+        exp: payload.exp,
+      }
+    }
+    return null
   } catch {
     return null
   }

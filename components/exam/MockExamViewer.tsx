@@ -56,7 +56,6 @@ export default function MockExamViewer({
   const [timeTaken, setTimeTaken] = useState(0)
   const [examScore, setExamScore] = useState(0)
   const [correctAnswers, setCorrectAnswers] = useState(0)
-  const [totalQuestions, setTotalQuestions] = useState(0)
   const [skillScores, setSkillScores] = useState<Record<string, number>>({})
 
   const currentSection = exam.sections[currentSectionIndex]
@@ -137,7 +136,6 @@ export default function MockExamViewer({
     setTimeTaken(calcTimeTaken)
     setExamScore(calcScore)
     setCorrectAnswers(calcCorrectAnswers)
-    setTotalQuestions(calcTotalQuestions)
     setSkillScores(calcSkillScores)
     setIsCompleted(true)
 
